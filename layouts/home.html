@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{- /* La home è una pagina sola, una sezione dopo l'altra. I testi vengono da content/it/_index.md, i dati da data/ */}}
+{{ partial "home/apertura.html" . }}
+{{ partial "home/rete.html" . }}
+{{ partial "home/collegarsi.html" . }}
+{{ partial "home/nodi.html" . }}
+{{ partial "home/hardware.html" . }}
+{{ partial "home/strumenti.html" . }}
+{{ partial "home/partecipa.html" . }}
+{{ end }}

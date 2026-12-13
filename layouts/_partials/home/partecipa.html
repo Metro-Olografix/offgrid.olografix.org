@@ -1,0 +1,40 @@
+<section class="sez contenitore" id="partecipa" aria-labelledby="partecipa-titolo">
+  <h2 class="sez__titolo" id="partecipa-titolo">{{ T "navPartecipa" }}</h2>
+  <div class="sez__corpo">
+    <p class="sez__intro">{{ .Params.partecipa }}</p>
+
+    <div class="partecipa">
+      <div class="partecipa__modi">
+        <div class="modo">
+          <h3>{{ T "sedeTitolo" }}</h3>
+          <p>{{ T "sedeTesto" }}</p>
+        </div>
+        <div class="modo">
+          <h3>{{ T "nodoTitolo" }}</h3>
+          <p>{{ T "nodoTesto" }}</p>
+        </div>
+        <div class="modo">
+          <h3>{{ T "tettoTitolo" }}</h3>
+          <p>{{ T "tettoTesto" }}</p>
+          {{- with site.Params.meshPlannerProva }}<p><a href="{{ . }}">{{ T "tettoLink" }}</a></p>{{ end }}
+        </div>
+      </div>
+      <figure class="partecipa__foto">
+        {{ partial "img.html" (dict "file" "nodo-tetto.webp" "alt" (T "fotoTettoAlt") "larghezze" (slice 420 840) "sizes" "(min-width: 860px) 26vw, 100vw") }}
+        <figcaption>{{ T "fotoTettoDidascalia" }}</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sedi__titolo">{{ T "scriviTitolo" }}</h3>
+    <p class="sedi__testo">{{ T "scriviTesto" }}</p>
+    <ul class="sedi">
+      {{- range hugo.Data.sedi }}
+      <li>
+        <h4>{{ .citta }}</h4>
+        <p><a href="{{ .mappa }}">{{ .indirizzo }}</a>, {{ T "sedeQuando" (dict "giorno" .giorno "ora" .ora) }}</p>
+        <p><a class="macchina" href="mailto:{{ .email }}">{{ .email }}</a></p>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+{{- /*
+  Il collegamento TCP. Finché data/rete.yaml dice che non è attivo (o manca l'host) la pagina spiega che arriverà;
+  quando è attivo mostra il blocco TCPClientInterface pronto da copiare.
+*/ -}}
+{{- $t := hugo.Data.rete.tcp -}}
+{{- if and (eq $t.stato "attivo") $t.host -}}
+{{- $righe := slice
+  "[[Abruzzo Off-Grid TCP]]"
+  "  type = TCPClientInterface"
+  "  enabled = yes"
+  (printf "  target_host = %s" $t.host)
+  (printf "  target_port = %d" (int $t.porta))
+-}}
+{{- with $t.ifac_nome }}{{ $righe = $righe | append (printf "  network_name = %s" .) }}{{ end -}}
+{{- with $t.ifac_passphrase }}{{ $righe = $righe | append (printf "  passphrase = %s" .) }}{{ end -}}
+<p>{{ T "tcpAttivo" | markdownify }}</p>
+{{ partial "config.html" (dict "id" "config-tcp" "etichetta" (T "configTcpLabel") "righe" $righe) }}
+{{- else -}}
+<p>{{ partial "stato.html" (dict "stato" $t.stato) }}</p>
+<p>{{ T "tcpInArrivo" | markdownify }}</p>
+{{- end -}}

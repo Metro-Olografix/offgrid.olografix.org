@@ -1,0 +1,8 @@
+{{- /*
+  Un LED con il suo testo. Il colore da solo non basta: il testo c'è sempre.
+  Uso: partial "stato.html" (dict "stato" "attivo" "testo" "Aperta")   ("testo" è facoltativo)
+*/ -}}
+{{- $stato := .stato | default "in-arrivo" -}}
+{{- $chiavi := dict "attivo" "statoAttivo" "in-arrivo" "statoInArrivo" "fermo" "statoFermo" -}}
+{{- $testo := .testo | default (T (index $chiavi $stato | default "statoInArrivo")) -}}
+<span class="stato"><i class="led led--{{ $stato }}" aria-hidden="true"></i>{{ $testo }}</span>

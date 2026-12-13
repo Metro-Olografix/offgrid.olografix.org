@@ -1,0 +1,35 @@
+{{- $is404 := eq .Kind "404" -}}
+{{- $description := .Description | default site.Params.description -}}
+{{- /* Il titolo predefinito della 404 di Hugo è sempre in inglese */ -}}
+{{- $pageTitle := cond $is404 (T "notFoundTitle") .Title -}}
+{{- $title := cond .IsHome site.Title (printf "%s | %s" $pageTitle site.Title) -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<meta name="theme-color" content="#000000">
+{{- if $is404 }}
+<meta name="robots" content="noindex">
+{{- else }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ cond .IsHome site.Title $pageTitle }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:locale" content="it_IT">
+<meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- /* L'anteprima per i social esiste solo se qualcuno ha generato static/og.jpg (vedi README) */}}
+{{- if fileExists (printf "static/%s" site.Params.image) }}
+<meta property="og:image" content="{{ site.Params.image | absURL }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{{- end }}
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+{{- /* I due pesi che servono subito: il testo e il titolo d'apertura */}}
+<link rel="preload" href="{{ "fonts/ibm-plex-sans-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/ibm-plex-sans-latin-700-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- $css := resources.Get "css/main.css" }}
+{{- if hugo.IsProduction }}{{ $css = $css | minify | fingerprint }}{{ end }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}"{{ with $css.Data.Integrity }} integrity="{{ . }}"{{ end }}>

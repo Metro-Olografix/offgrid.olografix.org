@@ -1,0 +1,10 @@
+{{- /*
+  Da una lista di punti "x,y x,y ..." (in percentuale del riquadro) a un clip-path CSS: polygon(x% y%, ...).
+  Il disegno d'apertura usa gli stessi punti per la linea SVG del profilo e per ritagliare il tratteggio.
+*/ -}}
+{{- $punti := slice -}}
+{{- range split . " " -}}
+  {{- $xy := split . "," -}}
+  {{- $punti = $punti | append (printf "%s%% %s%%" (index $xy 0) (index $xy 1)) -}}
+{{- end -}}
+{{- return (printf "polygon(%s)" (delimit $punti ", ")) -}}

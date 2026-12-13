@@ -1,0 +1,30 @@
+# Le schede su cui lavoriamo, nell'ordine in cui compaiono sul sito.
+#
+# Campi:
+#   nome         marca e modello
+#   chip         microcontrollore e radio
+#   extra        display, tastiera, GNSS e simili (facoltativo)
+#   uso          una frase: a cosa ci serve
+#   disponibili  quante ne abbiamo da prestare o da installare (facoltativo: senza, il sito non mostra il numero)
+#   link         la pagina del produttore (facoltativo)
+
+- nome: "Heltec WiFi LoRa 32 V3"
+  chip: "ESP32-S3, SX1262"
+  extra: "display OLED da 0,96 pollici"
+  uso: "Collegata via USB a un computer fa da RNode. Con il firmware microReticulum diventa un transport node che funziona da solo."
+  link: "https://heltec.org/project/wifi-lora-32-v3/"
+
+- nome: "RAK4631"
+  chip: "nRF52840, SX1262"
+  uso: "Consuma pochissimo, quindi è adatta ai nodi fissi a batteria e pannello solare. La usiamo con il firmware microReticulum."
+
+- nome: "Heltec Wireless Paper"
+  chip: "ESP32-S3, SX1262"
+  extra: "display e-ink da 2,13 pollici"
+  uso: "Il display resta leggibile anche a dispositivo spento. Abbiamo aggiunto noi il supporto a questa scheda nel firmware microReticulum."
+  link: "https://heltec.org/project/wireless-paper/"
+
+- nome: "LilyGO T-Deck Max"
+  chip: "ESP32-S3, SX1262"
+  extra: "e-paper touch da 3,1 pollici, tastiera QWERTY, modem LTE, GNSS"
+  uso: "È il palmare su cui gira Bothy."

@@ -1,0 +1,20 @@
+{{- $rete := hugo.Data.rete -}}
+{{- $lora := partial "valori-lora.html" . -}}
+<section class="sez contenitore" id="collegarsi" aria-labelledby="collegarsi-titolo">
+  <h2 class="sez__titolo" id="collegarsi-titolo">{{ T "navCollegarsi" }}</h2>
+  <div class="sez__corpo">
+    <p class="sez__intro">{{ .Params.collegarsi }}</p>
+
+    {{- /* I quattro numeri della rete: sono il contenuto della sezione, per questo sono grandi */}}
+    <dl class="numeri">
+      <div><dt>{{ T "paramFrequenza" }}</dt><dd>{{ $lora.mhz }} <span>MHz</span></dd></div>
+      <div><dt>{{ T "paramBanda" }}</dt><dd>{{ $lora.khz }} <span>kHz</span></dd></div>
+      <div><dt>{{ T "paramSf" }}</dt><dd>{{ $lora.sf }}</dd></div>
+      <div><dt>{{ T "paramCr" }}</dt><dd>{{ $lora.cr }}</dd></div>
+    </dl>
+
+    <p class="azioni">
+      {{- with site.GetPage "/collegarsi" }}<a class="bottone bottone--pieno" href="{{ .RelPermalink }}">{{ T "guidaLink" }}</a>{{ end }}
+    </p>
+  </div>
+</section>

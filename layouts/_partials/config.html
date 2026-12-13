@@ -1,0 +1,11 @@
+{{- /*
+  Un blocco di configurazione con la sua etichetta e il pulsante Copia.
+  Uso: partial "config.html" (dict "id" "config-lora" "etichetta" "..." "righe" (slice "riga 1" "  riga 2"))
+
+  Le righe sono unite con &#10; e non con un a capo vero. Hugo rientra l'output di uno shortcode quanto la riga
+  che lo chiama: dentro un elenco numerato ogni riga del blocco si sposterebbe di tre spazi, anche in quello che
+  finisce negli appunti.
+*/ -}}
+{{- $righe := slice -}}
+{{- range .righe }}{{ $righe = $righe | append (htmlEscape .) }}{{ end -}}
+<figure class="config"><figcaption><span>{{ .etichetta }}</span><button type="button" class="config__copia" data-copia="{{ .id }}" data-fatto="{{ T "copiato" }}" aria-live="polite" hidden>{{ T "copia" }}</button></figcaption><pre id="{{ .id }}"><code>{{ delimit $righe "&#10;" | safeHTML }}</code></pre></figure>

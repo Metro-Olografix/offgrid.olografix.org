@@ -1,0 +1,64 @@
+# L'indirizzo del sito. Canonical, og:url e og:image puntano qui.
+baseURL = "https://offgrid.olografix.org/"
+title = "Abruzzo Off-Grid"
+enableRobotsTXT = true
+# I titoli generati hanno la maiuscola solo sulla prima parola, come in italiano
+titleCaseStyle = "firstupper"
+
+defaultContentLanguage = "it"
+defaultContentLanguageInSubdir = false
+
+# Niente tag, categorie o feed RSS: il sito non li usa e Hugo costruirebbe pagine vuote
+disableKinds = ["taxonomy", "term", "rss"]
+
+[languages]
+  [languages.it]
+    locale = "it-IT"
+    label = "IT"
+    weight = 1
+    contentDir = "content/it"
+
+[markup.goldmark.renderer]
+  # Il markdown del sito lo scriviamo noi: l'HTML dentro i contenuti resta permesso
+  unsafe = true
+[markup.highlight]
+  # I blocchi di codice restano testo semplice: li veste il CSS, senza colori di sintassi
+  codeFences = false
+
+[params]
+  description = "La rete di comunicazione decentralizzata che Metro Olografix sta costruendo in Abruzzo con Reticulum e radio LoRa: stato della rete, parametri per collegarsi, nodi, hardware e strumenti."
+  image = "og.jpg"
+
+  # Metro Olografix e le pagine del progetto fuori da questo sito
+  olografix = "https://olografix.org/"
+  progetto = "https://olografix.org/progetti/abruzzo-off-grid/"
+  kb = "https://kb.olografix.org/it/lora/home"
+  kbHardware = "https://kb.olografix.org/it/lora/hardware"
+  kbMeshtastic = "https://kb.olografix.org/it/lora/meshtastic"
+  github = "https://github.com/Metro-Olografix"
+  reticulum = "https://reticulum.network/"
+  # La prova di copertura di Mesh Planner, aperta a chiunque: la sezione Partecipa la propone a chi offre un tetto
+  meshPlannerProva = "https://mesh-planner.olografix.org/try"
+
+# Le voci della testata. Quelle che cominciano con # sono sezioni della home: da un'altra pagina portano alla home.
+# L'etichetta viene da i18n (chiave = identifier).
+[[menus.main]]
+  identifier = "navRete"
+  url = "#rete"
+  weight = 10
+[[menus.main]]
+  identifier = "navCollegarsi"
+  pageRef = "/collegarsi"
+  weight = 20
+[[menus.main]]
+  identifier = "navNodi"
+  url = "#nodi"
+  weight = 30
+[[menus.main]]
+  identifier = "navStrumenti"
+  url = "#strumenti"
+  weight = 40
+[[menus.main]]
+  identifier = "navPartecipa"
+  url = "#partecipa"
+  weight = 60

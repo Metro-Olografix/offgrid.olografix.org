@@ -1,0 +1,10 @@
+{{- /* La tabella dei parametri LoRa, letti da data/rete.yaml */ -}}
+{{- $l := partial "valori-lora.html" . -}}
+<dl class="fatti fatti--parametri">
+  <div><dt>{{ T "paramFrequenza" }}</dt><dd class="macchina">{{ $l.mhz }} MHz</dd></div>
+  <div><dt>{{ T "paramBanda" }}</dt><dd class="macchina">{{ $l.khz }} kHz</dd></div>
+  <div><dt>{{ T "paramSf" }}</dt><dd class="macchina">{{ $l.sf }}</dd></div>
+  <div><dt>{{ T "paramCr" }}</dt><dd class="macchina">{{ $l.cr }}</dd></div>
+  <div><dt>{{ T "paramLimiti" }}</dt><dd>{{ T "paramLimitiValore" }}</dd></div>
+  <div><dt>{{ T "paramZone" }}</dt><dd>{{ $l.zone }}</dd></div>
+</dl>

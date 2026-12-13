@@ -1,0 +1,56 @@
+{{- /*
+  Gli strumenti, uno per tavola. Ogni tavola prende il fondo dell'identità dello strumento (data/strumenti.yaml,
+  campo "fondo"): nero per BitchR, che vive in un terminale, e per Mesh Planner; carta per Cairn e Bothy, che hanno
+  illustrazioni a penna.
+*/ -}}
+<section class="strumenti" id="strumenti" aria-labelledby="strumenti-titolo">
+  <div class="sez sez--senza-fondo contenitore">
+    <h2 class="sez__titolo" id="strumenti-titolo">{{ T "navStrumenti" }}</h2>
+    <div class="sez__corpo">
+      <p class="sez__intro">{{ .Params.strumenti }}</p>
+    </div>
+  </div>
+
+  {{- range hugo.Data.strumenti }}
+  <article class="tavola tavola--{{ .fondo }} tavola--{{ .id }}" id="{{ .id }}" aria-labelledby="{{ .id }}-nome">
+    <div class="contenitore tavola__griglia">
+      {{- range .immagini }}
+      <figure class="tavola__fig tavola__fig--{{ .tipo }}">
+        {{- if eq .tipo "ansi" }}
+        {{- /* Un logo ANSI è già un SVG: non passa dalla conversione in WebP, e le misure si leggono dal suo viewBox */}}
+        {{- $svg := resources.Get (printf "img/%s" .file) }}
+        {{- if not $svg }}{{ errorf "immagine mancante: assets/img/%s" .file }}{{ end }}
+        {{- $misure := index (findRESubmatch `viewBox="0 0 (\d+) (\d+)"` $svg.Content 1) 0 }}
+        <img src="{{ $svg.RelPermalink }}" width="{{ index $misure 1 }}" height="{{ index $misure 2 }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+        {{- else if eq .tipo "incisione" }}
+        {{ partial "img.html" (dict "file" .file "alt" .alt "larghezze" (slice 360 720) "sizes" "(min-width: 860px) 30vw, 60vw") }}
+        {{- else if eq .tipo "foto" }}
+        {{ partial "img.html" (dict "file" .file "alt" .alt "larghezze" (slice 360 600) "sizes" "(min-width: 860px) 28vw, 80vw") }}
+        {{- else }}
+        {{ partial "img.html" (dict "file" .file "alt" .alt "larghezze" (slice 640 980 1600) "sizes" "(min-width: 860px) 56vw, 100vw") }}
+        {{- end }}
+        {{- with .didascalia }}<figcaption>{{ . }}</figcaption>{{ end }}
+      </figure>
+      {{- end }}
+
+      <div class="tavola__testo">
+        <h3 class="tavola__nome" id="{{ .id }}-nome">{{ .nome }}</h3>
+        <p class="tavola__cosa">{{ .cosa }}</p>
+        <dl class="fatti">
+          {{- range .fatti }}
+          <div><dt>{{ .etichetta }}</dt><dd>{{ .valore }}</dd></div>
+          {{- end }}
+        </dl>
+        {{- with .avviso }}<p class="tavola__avviso">{{ . }}</p>{{ end }}
+        {{- with .links }}
+        <p class="azioni">
+          {{- range $i, $l := . }}
+          <a class="bottone{{ if not $i }} bottone--pieno{{ end }}" href="{{ $l.url }}">{{ $l.etichetta }}</a>
+          {{- end }}
+        </p>
+        {{- end }}
+      </div>
+    </div>
+  </article>
+  {{- end }}
+</section>

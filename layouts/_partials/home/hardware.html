@@ -1,0 +1,23 @@
+<section class="sez contenitore" id="hardware" aria-labelledby="hardware-titolo">
+  <h2 class="sez__titolo" id="hardware-titolo">Hardware</h2>
+  <div class="sez__corpo">
+    <p class="sez__intro">{{ .Params.hardware }}</p>
+
+    <ul class="righe righe--hardware">
+      {{- range hugo.Data.hardware }}
+      <li>
+        <h3 class="righe__nome">{{ if .link }}<a href="{{ .link }}">{{ .nome }}</a>{{ else }}{{ .nome }}{{ end }}</h3>
+        <div class="righe__scheda">
+          <p class="macchina">{{ .chip }}</p>
+          {{- with .extra }}<p>{{ . | strings.FirstUpper }}</p>{{ end }}
+          {{- with .disponibili }}<p>{{ . }} {{ T "hwDisponibili" }}</p>{{ end }}
+        </div>
+        <div class="righe__testo">
+          <p>{{ .uso }}</p>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+    <p class="nota"><a href="{{ site.Params.kbHardware }}">{{ T "hwKb" }}</a>.</p>
+  </div>
+</section>

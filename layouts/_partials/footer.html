@@ -1,0 +1,14 @@
+<footer class="piede">
+  <div class="contenitore piede__riga">
+    <div class="piede__mx">
+      {{- /* Il logo MX si usa così com'è, senza scrivergli accanto il nome (DESIGN.md di olografix.org) */}}
+      <a href="{{ site.Params.olografix }}" aria-label="{{ T "footerMxLabel" }}"><img src="{{ "img/MX_lettering_white.svg" | relURL }}" alt="" width="122" height="100" loading="lazy"></a>
+      <p>{{ T "footerProgetto" }}</p>
+    </div>
+    <ul class="piede__link">
+      <li><a href="{{ site.Params.progetto }}">{{ T "footerPaginaProgetto" }}</a></li>
+      <li><a href="{{ site.Params.kb }}">{{ T "footerKb" }}</a></li>
+      <li><a href="{{ site.Params.github }}">{{ T "footerGithub" }}</a></li>
+    </ul>
+  </div>
+</footer>

@@ -1,0 +1,99 @@
+# Le parole dell'interfaccia. I testi delle pagine stanno in content/it, i dati in data/.
+
+# Testata e piè di pagina
+navRete = "La rete"
+navCollegarsi = "Collegarsi"
+navNodi = "Nodi"
+navStrumenti = "Strumenti"
+navPartecipa = "Partecipa"
+navLabel = "Sezioni"
+homeLinkLabel = "Abruzzo Off-Grid, torna all'inizio"
+skipLink = "Vai al contenuto"
+footerProgetto = "Un progetto di Metro Olografix, associazione fondata a Pescara nel 1994."
+footerMxLabel = "Metro Olografix, il sito dell'associazione"
+footerPaginaProgetto = "La pagina del progetto su olografix.org"
+footerKb = "Knowledge base LoRa"
+footerGithub = "Metro Olografix su GitHub"
+
+# Stati: il testo accompagna sempre il LED, che da solo non basta a chi non distingue i colori
+statoAttivo = "Attivo"
+statoInArrivo = "In arrivo"
+statoFermo = "Fermo"
+statoLoraAttivo = "Aperta"
+statoRrcAttivo = "Attive"
+aggiornatoIl = "Stato controllato il"
+
+# Il disegno in apertura
+figuraAlt = "Sezione schematica dell'Abruzzo dall'Aquila all'Adriatico. A sinistra L'Aquila, al centro il Gran Sasso, a destra Pescara e il mare. Sopra L'Aquila e sopra Pescara c'è un nodo radio acceso da cui partono onde: la rete LoRa è aperta in tutte e due le zone. Sotto la montagna una linea tratteggiata unisce le due città ed è il collegamento TCP, che arriverà."
+figuraDidascalia = "Sezione schematica, non in scala."
+figuraAdriatico = "Adriatico"
+figuraMassiccio = "Gran Sasso"
+figuraLora = "LoRa aperta"
+figuraTcp = "TCP, in arrivo"
+figuraTcpAttivo = "TCP aperto"
+heroCollegati = "Collegati via LoRa"
+heroOspita = "Ospita un nodo"
+
+# La rete
+mezzo = "Mezzo"
+stato = "Stato"
+dove = "Dove"
+loraNome = "LoRa a 868 MHz"
+loraNota = "Chiunque abbia una radio LoRa con i parametri della rete può collegarsi. Non serve registrarsi né chiedere un accesso."
+tcpNome = "TCP"
+tcpNotaInArrivo = "Stiamo preparando un hub raggiungibile da Internet, per entrare nella rete anche da dove la radio non arriva. Indirizzo e porta compariranno in Collegarsi."
+tcpNotaAttivo = "L'hub è raggiungibile da Internet: indirizzo e porta sono in Collegarsi."
+rrcNome = "Stanze RRC"
+rrcNota = "Reticulum Relay Chat è la chat in tempo reale della rete. La stanza dell'associazione è"
+
+# Collegarsi
+paramFrequenza = "Frequenza"
+paramBanda = "Larghezza di banda"
+paramSf = "Spreading factor"
+paramCr = "Coding rate"
+paramLimiti = "Limiti di legge"
+paramLimitiValore = "25 mW ERP, duty cycle 1%"
+paramZone = "Copertura"
+guidaLink = "Apri la guida per collegarsi"
+copia = "Copia"
+copiato = "Copiato"
+configLabel = "Interfaccia LoRa per ~/.reticulum/config"
+configTcpLabel = "Interfaccia TCP per ~/.reticulum/config"
+tcpInArrivo = "L'hub TCP non è ancora aperto al pubblico. Quando lo sarà troverai qui indirizzo e porta, da aggiungere alla configurazione come `TCPClientInterface`. Con il TCP si entra nella rete da qualunque posto con una connessione a Internet, anche fuori dalla portata dei nodi radio."
+tcpAttivo = "L'hub TCP è aperto. Aggiungi questa interfaccia sotto `[interfaces]` in `~/.reticulum/config` e riavvia `rnsd`: entri nella rete da qualunque posto con una connessione a Internet."
+stanzeTesto = "Reticulum Relay Chat, RRC, è la chat in tempo reale della rete, a stanze come IRC. Cairn e Bothy trovano l'hub da soli, ascoltando i suoi announce. A BitchR va indicato l'indirizzo dell'hub."
+stanzeNomi = "Stanza dell'associazione"
+stanzeHub = "Indirizzo dell'hub"
+stanzeHubVuoto = "Te lo diamo in sede o per email"
+
+# Nodi
+nodoLuogo = "Luogo"
+nodoNome = "Nome"
+nodoHardware = "Hardware"
+nodoQuota = "Quota"
+nodoDal = "Acceso dal"
+nodiInvito = "Il prossimo può stare sul tuo tetto."
+nodiInvitoLink = "Vedi come ospitare un nodo"
+
+# Hardware
+hwDisponibili = "disponibili"
+hwKb = "Per scegliere una scheda, la knowledge base ne confronta molte altre"
+
+# Partecipa
+sedeTitolo = "Passa in sede"
+sedeTesto = "Puoi vedere la rete in funzione e portare la tua radio: ti aiutiamo a configurarla, fissa o portatile che sia."
+sedeQuando = "il {{ .giorno }} dalle {{ .ora }}"
+nodoTitolo = "Accendi un nodo"
+nodoTesto = "Una scheda base costa tra i 20 e i 50 euro. Si configura con i parametri della rete e si accende: da quel momento la tua radio allarga la copertura a chi ti sta intorno."
+tettoTitolo = "Offri un tetto"
+tettoLink = "Simula la copertura del tuo tetto con Mesh Planner"
+tettoTesto = "Se abiti in alto, a un ultimo piano o in collina, puoi ospitare un piccolo dispositivo esterno, anche alimentato da un pannello solare. Un nodo in alto copre molto più di uno tenuto in casa."
+scriviTitolo = "Contatti"
+scriviTesto = "Per chiedere aiuto con una radio o proporre un posto per un nodo, scrivi alla sede più vicina o passa a trovarci."
+fotoTettoAlt = "Un'antenna bianca su un palo con una piccola radio alimentata da un pannello solare, sul tetto di un palazzo di Pescara; sullo sfondo il mare e le nuvole"
+fotoTettoDidascalia = "Un nodo su un tetto di Pescara: l'antenna, la radio e il suo pannello solare."
+
+# Pagine interne
+tornaHome = "Torna alla home"
+notFoundTitle = "Qui non arriva nessun segnale"
+notFoundText = "La pagina che cerchi non esiste o è stata spostata."

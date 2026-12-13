@@ -1,0 +1,3 @@
+{{- /* Il nome di uno stato di data/ (attivo, in-arrivo, fermo) come lo legge una persona */ -}}
+{{- $chiavi := dict "attivo" "statoAttivo" "in-arrivo" "statoInArrivo" "fermo" "statoFermo" -}}
+{{- return (T (index $chiavi . | default "statoInArrivo")) -}}

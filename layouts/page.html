@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{- /* Una pagina di testo semplice. Le guide usano layouts/guida.html (front matter layout: guida) */}}
+<article class="pagina contenitore">
+  <header class="pagina__testa">
+    <h1 class="pagina__titolo">{{ .Title }}</h1>
+    {{ with .Params.lead }}<p class="pagina__lead">{{ . }}</p>{{ end }}
+  </header>
+  <div class="prosa">
+    {{ .Content }}
+  </div>
+  <p class="azioni pagina__coda"><a class="bottone" href="{{ site.Home.RelPermalink }}">{{ T "tornaHome" }}</a></p>
+</article>
+{{ end }}

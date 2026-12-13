@@ -1,0 +1,13 @@
+{{- /*
+  I parametri LoRa di data/rete.yaml già scritti come si leggono: la home e la guida usano gli stessi.
+  Restituisce: mhz ("868,000"), khz (125), sf (8), cr ("4/5"), zone ("Pescara e L'Aquila")
+*/ -}}
+{{- $l := hugo.Data.rete.lora -}}
+{{- $valori := dict
+  "mhz" (lang.FormatNumber 3 (div (float $l.frequenza_hz) 1000000))
+  "khz" (div (int $l.banda_hz) 1000)
+  "sf" (int $l.spreading_factor)
+  "cr" (printf "4/%d" (int $l.coding_rate))
+  "zone" (delimit $l.zone ", " " e ")
+-}}
+{{- return $valori -}}

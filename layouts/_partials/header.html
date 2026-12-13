@@ -1,0 +1,19 @@
+<header class="testata">
+  <div class="contenitore testata__riga">
+    <a class="testata__nome" href="{{ site.Home.RelPermalink }}" aria-label="{{ T "homeLinkLabel" }}">
+      {{ partial "segno.html" . }}
+      <span>Abruzzo Off-Grid</span>
+    </a>
+    <nav aria-label="{{ T "navLabel" }}">
+      <ul class="testata__voci">
+        {{- range site.Menus.main }}
+        {{- /* Le voci che sono ancore della home, da un'altra pagina portano alla home */}}
+        {{- $url := .URL }}
+        {{- if and (hasPrefix .URL "#") (not $.IsHome) }}{{ $url = printf "%s%s" site.Home.RelPermalink .URL }}{{ end }}
+        {{- $current := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
+        <li><a href="{{ $url }}"{{ if $current }} aria-current="page"{{ end }}>{{ T .Identifier }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+  </div>
+</header>

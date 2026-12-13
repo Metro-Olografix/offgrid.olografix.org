@@ -1,0 +1,7 @@
+{{- /* Le stanze RRC e l'indirizzo dell'hub, da data/rete.yaml */ -}}
+{{- $r := hugo.Data.rete.rrc -}}
+<p>{{ T "stanzeTesto" }}</p>
+<dl class="fatti fatti--parametri">
+  <div><dt>{{ T "stanzeNomi" }}</dt><dd class="macchina">{{ range $i, $s := $r.stanze }}{{ if $i }}, {{ end }}#{{ $s }}{{ end }}</dd></div>
+  <div><dt>{{ T "stanzeHub" }}</dt><dd>{{ with $r.hub_hash }}<span class="macchina">{{ . }}</span>{{ else }}{{ T "stanzeHubVuoto" }}{{ end }}</dd></div>
+</dl>

@@ -1,0 +1,42 @@
+# Lo stato della rete Reticulum di Abruzzo Off-Grid.
+# Tutto quello che il sito dice sui mezzi e sui parametri viene da questo file: la home, la guida
+# "Collegarsi" e il disegno in apertura. Per cambiare un valore basta cambiarlo qui.
+#
+# stato può valere:
+#   attivo      LED verde pieno
+#   in-arrivo   cerchio vuoto
+#   fermo       LED rosso
+
+# La data dell'ultimo controllo di questo file, mostrata sotto lo stato della rete
+aggiornato: 2026-12-13
+
+lora:
+  stato: attivo
+  # Le zone in cui una radio con questi parametri trova la rete
+  zone: ["Pescara", "L'Aquila"]
+  # I parametri della rete: sono quelli di Bothy (decisioni D9 e D16) e dell'interfaccia RNode di rnsd-exporter
+  frequenza_hz: 868000000
+  banda_hz: 125000
+  spreading_factor: 8
+  # 5 vuol dire 4/5, come lo scrive Reticulum
+  coding_rate: 5
+  # La potenza scritta nel blocco di configurazione della guida. 14 dBm è il limite di 25 mW ERP
+  # che vale intorno a 868 MHz con un'antenna senza guadagno.
+  potenza_dbm: 14
+
+tcp:
+  stato: in-arrivo
+  # Quando l'hub apre al pubblico: scrivere host e porta e mettere stato: attivo.
+  # La guida mostra allora il blocco TCPClientInterface pronto da copiare.
+  host: ""
+  porta: 0
+  # Se l'interfaccia usa IFAC (nome di rete e passphrase da condividere in pubblico), altrimenti lasciare vuoti
+  ifac_nome: ""
+  ifac_passphrase: ""
+
+rrc:
+  stato: attivo
+  # Le stanze di Reticulum Relay Chat dell'associazione, senza il cancelletto
+  stanze: ["olografix"]
+  # Il destination hash dell'hub RRC (32 cifre esadecimali). Vuoto = la guida non lo mostra.
+  hub_hash: ""

@@ -1,0 +1,31 @@
+<section class="sez contenitore" id="nodi" aria-labelledby="nodi-titolo">
+  <h2 class="sez__titolo" id="nodi-titolo">{{ T "navNodi" }}</h2>
+  <div class="sez__corpo">
+    <p class="sez__intro">{{ .Params.nodi }}</p>
+
+    <ul class="righe righe--nodi">
+      {{- range hugo.Data.nodi }}
+      <li>
+        <h3 class="righe__nome">{{ .luogo }}{{ with .nome }} <span class="macchina">{{ . }}</span>{{ end }}</h3>
+        <p class="righe__stato">{{ partial "stato.html" (dict "stato" .stato) }}</p>
+        <div class="righe__testo">
+          {{- /* Una frase con quello che si sa del nodo: i campi vuoti in data/nodi.yaml non lasciano buchi */}}
+          {{- $fatti := slice }}
+          {{- with .hardware }}{{ $fatti = $fatti | append . }}{{ end }}
+          {{- with .ruolo }}{{ $fatti = $fatti | append . }}{{ end }}
+          {{- with .alimentazione }}{{ $fatti = $fatti | append . }}{{ end }}
+          {{- with .quota_m }}{{ $fatti = $fatti | append (printf "%d m di quota" (int .)) }}{{ end }}
+          {{- with .dal }}{{ $fatti = $fatti | append (printf "%s %s" (T "nodoDal" | lower) (time.Format ":date_long" .)) }}{{ end }}
+          {{- with $fatti }}<p class="righe__dove">{{ delimit . ", " | strings.FirstUpper }}</p>{{ end }}
+          {{- with .nota }}<p>{{ . }}</p>{{ end }}
+        </div>
+      </li>
+      {{- end }}
+      <li class="righe__invito">
+        <h3 class="righe__nome">{{ T "nodiInvito" }}</h3>
+        <p class="righe__stato">{{ partial "stato.html" (dict "stato" "in-arrivo") }}</p>
+        <div class="righe__testo"><p><a href="#partecipa">{{ T "nodiInvitoLink" }}</a></p></div>
+      </li>
+    </ul>
+  </div>
+</section>

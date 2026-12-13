@@ -1,0 +1,77 @@
+{{- /*
+  L'apertura: titolo, frase e il disegno della rete.
+
+  Il disegno è una sezione schematica dell'Abruzzo vista da sud: L'Aquila a sinistra, il Gran Sasso al centro,
+  Pescara e l'Adriatico a destra, come su una carta con il nord in alto. I punti sono percentuali del riquadro
+  (x da sinistra, y dall'alto), così il disegno si adatta a qualunque proporzione: largo sul desktop, più alto
+  sul telefono. Lo stato di LoRa e del TCP viene da data/rete.yaml.
+*/ -}}
+{{- $rete := hugo.Data.rete -}}
+{{- $loraAttiva := eq $rete.lora.stato "attivo" -}}
+{{- $tcpAttivo := eq $rete.tcp.stato "attivo" -}}
+
+{{- /* Il profilo del terreno da ovest a est, in tre pezzi: la conca dell'Aquila e la salita, il versante est del
+     massiccio, le colline che scendono al mare. Chi sposta un nodo deve dargli la quota del profilo in quel punto. */ -}}
+{{- $ovest := "0,50 1.6,51.4 3.4,50.6 5,53 6.4,55.6 8,57.4 10,58.5 12,58.1 14,58.8 16.5,58.4 19,59 21.5,58.6 23,58.2 24.5,56.8 26,55.6 27.2,52.4 28.6,51.6 29.6,47.8 31,48.6 32.2,43.6 33.4,40.2 34.3,41 35.4,34.8 36.6,31.6 37.5,32.6 38.3,26 39.2,22.4 40,23.6 40.8,17.8 41.6,15 42.3,16.2 43,12" -}}
+{{- $versante := "43.7,14.2 44.4,13.6 45.2,19.4 46.1,21.8 46.9,20.6 47.8,27.6 48.9,30.4 49.8,29.4 50.8,36.2 52,40.8 53,39.6 54.2,46.8 55.6,51.4 56.8,50.4 58,55.6 59.6,58.8" -}}
+{{- $colline := "61,58 62.6,62.4 64.4,63.6 66,63 68,66.4 70,67.4 71.6,66.8 73.6,69.4 75.8,70.4 77.4,70 78.8,71.8 80,72.6 82.5,72.9 85,74" -}}
+{{- $profilo := printf "%s %s %s" $ovest $versante $colline -}}
+{{- /* Il fondale, dalla riva al bordo destro */ -}}
+{{- $fondale := "85,74 93,81.5 100,86" -}}
+{{- /* Il versante est prende un secondo tratteggio incrociato, come l'ombra in un'incisione */ -}}
+{{- $ombra := printf "43,12 %s 48,58.8" $versante -}}
+{{- /* Dove stanno i due nodi: x e quota del terreno in quel punto del profilo */ -}}
+{{- $aquila := dict "x" "14" "y" "58.8" -}}
+{{- $pescara := dict "x" "80" "y" "72.6" -}}
+
+{{- $terra := partial "poligono.html" (printf "%s %s 100,100 0,100" $profilo $fondale) -}}
+{{- $ombraClip := partial "poligono.html" $ombra -}}
+<section class="apertura">
+  <div class="contenitore">
+    <div class="apertura__testa">
+      <h1 class="apertura__titolo"><span>Abruzzo</span> <span>Off-Grid</span></h1>
+      <p class="apertura__lead">{{ .Params.lead }}</p>
+    </div>
+
+    <figure class="sf-figura">
+      <div class="sf" role="img" aria-label="{{ T "figuraAlt" }}">
+        <div class="sf-terra" style="clip-path:{{ $terra | safeCSS }}"></div>
+        <div class="sf-ombra" style="clip-path:{{ $ombraClip | safeCSS }}"></div>
+        <svg class="sf-linee" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+          <polyline class="sf-fondale" points="{{ $fondale }}"/>
+          <line class="sf-mare" x1="85" y1="74" x2="100" y2="74"/>
+          <line class="sf-onda" x1="89.5" y1="77.2" x2="100" y2="77.2"/>
+          <line class="sf-onda" x1="94" y1="80.4" x2="100" y2="80.4"/>
+          {{- /* Il collegamento TCP passa sotto terra, da un nodo all'altro: tratteggiato finché non è aperto */}}
+          <polyline class="sf-cavo{{ if $tcpAttivo }} sf-cavo--attivo{{ end }}" points="{{ $aquila.x }},{{ $aquila.y }} {{ $aquila.x }},90 {{ $pescara.x }},90 {{ $pescara.x }},{{ $pescara.y }}"/>
+          <polyline class="sf-profilo" points="{{ $profilo }}"/>
+        </svg>
+
+        <div class="sf-nodo sf-nodo--dx{{ if $loraAttiva }} sf-nodo--attivo{{ end }}" style="left:{{ $aquila.x }}%;top:{{ $aquila.y }}%">
+          <span class="sf-onde"><i></i><i></i><i></i></span><span class="sf-palo"></span><span class="sf-led"></span>
+          <span class="sf-luogo">L'Aquila</span>
+        </div>
+        <div class="sf-nodo sf-nodo--sx{{ if $loraAttiva }} sf-nodo--attivo{{ end }}" style="left:{{ $pescara.x }}%;top:{{ $pescara.y }}%">
+          <span class="sf-onde"><i></i><i></i><i></i></span><span class="sf-palo"></span><span class="sf-led"></span>
+          <span class="sf-luogo">Pescara</span>
+        </div>
+        <span class="sf-nome sf-nome--massiccio">{{ T "figuraMassiccio" }}</span>
+        <span class="sf-nome sf-nome--mare">{{ T "figuraAdriatico" }}</span>
+      </div>
+      <figcaption class="sf-legenda">
+        <span class="sf-legenda__voce"><i class="led led--{{ $rete.lora.stato }}" aria-hidden="true"></i>
+          {{- if $loraAttiva }}{{ T "figuraLora" }}{{ else }}LoRa, {{ partial "testo-stato.html" $rete.lora.stato | lower }}{{ end -}}
+        </span>
+        <span class="sf-legenda__voce"><i class="tratto{{ if $tcpAttivo }} tratto--pieno{{ end }}" aria-hidden="true"></i>
+          {{- if $tcpAttivo }}{{ T "figuraTcpAttivo" }}{{ else }}TCP, {{ partial "testo-stato.html" $rete.tcp.stato | lower }}{{ end -}}
+        </span>
+        <span class="sf-legenda__nota">{{ T "figuraDidascalia" }}</span>
+      </figcaption>
+    </figure>
+
+    <p class="azioni">
+      {{- with site.GetPage "/collegarsi" }}<a class="bottone bottone--pieno" href="{{ .RelPermalink }}">{{ T "heroCollegati" }}</a>{{ end }}
+      <a class="bottone" href="#partecipa">{{ T "heroOspita" }}</a>
+    </p>
+  </div>
+</section>

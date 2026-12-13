@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body>
+<a class="salta" href="#contenuto">{{ T "skipLink" }}</a>
+{{ partial "header.html" . }}
+<main id="contenuto">
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "footer.html" . }}
+{{- /* Il solo script del sito: i pulsanti "Copia" accanto ai blocchi di configurazione */}}
+{{- $js := resources.Get "js/copia.js" }}
+{{- if hugo.IsProduction }}{{ $js = $js | minify | fingerprint }}{{ end }}
+<script src="{{ $js.RelPermalink }}"{{ with $js.Data.Integrity }} integrity="{{ . }}"{{ end }} defer></script>
+</body>
+</html>

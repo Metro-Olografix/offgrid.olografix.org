@@ -1,0 +1,9 @@
+{{ define "main" }}
+<div class="pagina contenitore">
+  <header class="pagina__testa">
+    <h1 class="pagina__titolo">{{ T "notFoundTitle" }}</h1>
+    <p class="pagina__lead">{{ T "notFoundText" }}</p>
+  </header>
+  <p class="azioni"><a class="bottone bottone--pieno" href="{{ site.Home.RelPermalink }}">{{ T "tornaHome" }}</a></p>
+</div>
+{{ end }}

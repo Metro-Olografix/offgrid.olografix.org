@@ -1,0 +1,14 @@
+{{- /* Il blocco RNodeInterface da incollare in ~/.reticulum/config, con i valori di data/rete.yaml */ -}}
+{{- $l := hugo.Data.rete.lora -}}
+{{- $righe := slice
+  "[[Abruzzo Off-Grid LoRa]]"
+  "  type = RNodeInterface"
+  "  enabled = yes"
+  "  port = /dev/ttyUSB0"
+  (printf "  frequency = %d" (int $l.frequenza_hz))
+  (printf "  bandwidth = %d" (int $l.banda_hz))
+  (printf "  spreadingfactor = %d" (int $l.spreading_factor))
+  (printf "  codingrate = %d" (int $l.coding_rate))
+  (printf "  txpower = %d" (int $l.potenza_dbm))
+-}}
+{{ partial "config.html" (dict "id" "config-lora" "etichetta" (T "configLabel") "righe" $righe) }}

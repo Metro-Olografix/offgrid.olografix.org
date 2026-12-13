@@ -1,0 +1,18 @@
+# I nodi della rete, nell'ordine in cui compaiono sul sito.
+#
+# Campi di ogni nodo (solo "luogo" e "stato" sono obbligatori, il sito salta quelli vuoti):
+#   nome           il nome con cui il nodo si annuncia in rete
+#   luogo          città o zona, senza indirizzi precisi di case private
+#   quota_m        metri sul livello del mare
+#   hardware       la scheda, come in data/hardware.yaml
+#   alimentazione  rete elettrica, batteria, pannello solare
+#   ruolo          per esempio "transport node", "propagation node", "hub RRC"
+#   stato          attivo | in-arrivo | fermo
+#   dal            data di accensione, AAAA-MM-GG
+#   nota           una frase, per esempio cosa copre
+
+- luogo: "Pescara"
+  stato: attivo
+
+- luogo: "L'Aquila"
+  stato: attivo

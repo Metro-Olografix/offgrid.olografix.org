@@ -1,0 +1,18 @@
+{{- /*
+  Un'immagine di assets/img/ ridotta e convertita in WebP, con srcset.
+  Uso: partial "img.html" (dict "file" "cairn-grafo.png" "alt" "..." "larghezze" (slice 480 960) "sizes" "(min-width: 860px) 50vw, 100vw")
+*/ -}}
+{{- $src := resources.Get (printf "img/%s" .file) -}}
+{{- if not $src }}{{ errorf "immagine mancante: assets/img/%s" .file }}{{ end -}}
+{{- $larghezze := .larghezze | default (slice 480 960) -}}
+{{- $set := slice -}}
+{{- $ultima := false -}}
+{{- range $larghezze -}}
+  {{- if le . $src.Width -}}
+    {{- $r := $src.Resize (printf "%dx webp q82" .) -}}
+    {{- $set = $set | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
+    {{- $ultima = $r -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $ultima }}{{ $ultima = $src.Resize (printf "%dx webp q82" $src.Width) }}{{ $set = slice (printf "%s %dw" $ultima.RelPermalink $ultima.Width) }}{{ end -}}
+<img src="{{ $ultima.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes | default "100vw" }}" width="{{ $ultima.Width }}" height="{{ $ultima.Height }}" alt="{{ .alt }}" loading="lazy" decoding="async">

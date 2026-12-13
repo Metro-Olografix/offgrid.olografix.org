@@ -1,0 +1,18 @@
+# Le due sedi di Metro Olografix, con gli stessi dati di olografix.org (data/sedi.json).
+# "giorno" è scritto per esteso perché finisce in una frase: "il lunedì dalle 21:00".
+
+- citta: "Pescara"
+  indirizzo: "Viale Marconi 278/1"
+  giorno: "lunedì"
+  ora: "21:00"
+  email: "pescara@olografix.org"
+  mappa: "https://www.openstreetmap.org/node/12539021893"
+  pagina: "https://olografix.org/associazione/sede/pescara/"
+
+- citta: "L'Aquila"
+  indirizzo: "Via ed Arco Cirillo, 10"
+  giorno: "martedì"
+  ora: "21:00"
+  email: "laquila@olografix.org"
+  mappa: "https://www.openstreetmap.org/node/13787603509"
+  pagina: "https://olografix.org/associazione/sede/laquila/"

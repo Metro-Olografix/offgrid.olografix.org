@@ -1,0 +1,39 @@
+{{- $rete := hugo.Data.rete -}}
+{{- $lora := partial "valori-lora.html" . -}}
+<section class="sez contenitore" id="rete" aria-labelledby="rete-titolo">
+  <h2 class="sez__titolo" id="rete-titolo">{{ T "navRete" }}</h2>
+  <div class="sez__corpo">
+    <div class="prosa">
+      {{ .Content }}
+    </div>
+
+    {{- /* Una riga per ogni mezzo su cui la rete viaggia: nome, stato, e che cosa vuol dire per chi vuole entrare */}}
+    <ul class="righe righe--stato">
+      <li>
+        <h3 class="righe__nome">{{ T "loraNome" }}</h3>
+        <p class="righe__stato">{{ partial "stato.html" (dict "stato" $rete.lora.stato "testo" (cond (eq $rete.lora.stato "attivo") (T "statoLoraAttivo") "")) }}</p>
+        <div class="righe__testo">
+          <p class="righe__dove">{{ $lora.zone }}</p>
+          <p>{{ T "loraNota" }}</p>
+        </div>
+      </li>
+      <li>
+        <h3 class="righe__nome">{{ T "tcpNome" }}</h3>
+        <p class="righe__stato">{{ partial "stato.html" (dict "stato" $rete.tcp.stato) }}</p>
+        <div class="righe__testo">
+          <p>{{ if eq $rete.tcp.stato "attivo" }}{{ T "tcpNotaAttivo" }}{{ else }}{{ T "tcpNotaInArrivo" }}{{ end }}</p>
+        </div>
+      </li>
+      <li>
+        <h3 class="righe__nome">{{ T "rrcNome" }}</h3>
+        <p class="righe__stato">{{ partial "stato.html" (dict "stato" $rete.rrc.stato "testo" (cond (eq $rete.rrc.stato "attivo") (T "statoRrcAttivo") "")) }}</p>
+        <div class="righe__testo">
+          <p>{{ T "rrcNota" }} {{ range $i, $s := $rete.rrc.stanze }}{{ if $i }}, {{ end }}<span class="macchina">#{{ $s }}</span>{{ end }}.</p>
+        </div>
+      </li>
+    </ul>
+    {{- with $rete.aggiornato }}
+    <p class="nota">{{ T "aggiornatoIl" }} <time datetime="{{ time.Format "2006-01-02" . }}">{{ time.Format ":date_long" . }}</time>.</p>
+    {{- end }}
+  </div>
+</section>
