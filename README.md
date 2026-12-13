@@ -49,12 +49,14 @@ Cairn ha i pulsanti spenti (`links: []`) perché il suo repository è ancora pri
 | `i18n/it.toml` | Le parole dell'interfaccia: testata, etichette, stati, i testi brevi di "Partecipa". |
 | `hugo.toml` | Configurazione, voci della testata, indirizzi di olografix.org, della knowledge base e di Mesh Planner. |
 | `layouts/home.html` | La home, una sezione per ogni partial di `layouts/_partials/home/`. |
-| `layouts/_partials/home/apertura.html` | L'apertura con il disegno della rete. I punti del profilo e la posizione dei nodi sono spiegati lì. |
+| `layouts/_partials/home/apertura.html` | L'apertura della home: titolo, frase, disegno e legenda. |
 | `layouts/guida.html`, `page.html` | La guida e le pagine di testo semplici. |
 | `layouts/_shortcodes/` | `parametri-lora`, `config-lora`, `tcp`, `stanze`. |
 | `assets/css/main.css` | Tutto lo stile. In testa ci sono le regole da tenere quando si aggiunge qualcosa. |
 | `assets/img/` | Le immagini, che Hugo riduce e converte in WebP. Illustrazioni e schermate vengono dai repository degli strumenti, la foto del nodo da olografix.org. |
 | `static/` | File copiati così come sono: font IBM Plex, logo MX, favicon, `og.jpg`. |
+| `layouts/og.html`, `content/it/og.md` | La pagina da cui nasce l'anteprima per i social. È una bozza e non viene pubblicata. |
+| `layouts/_partials/disegno.html` | Il disegno della rete, usato dalla home e dall'anteprima. I punti del profilo e la posizione dei nodi sono spiegati lì. |
 | `scripts/og.sh` | Rigenera `static/og.jpg`, l'anteprima per i social. |
 | `scripts/bitchr-logo.py` | Rigenera `assets/img/bitchr-logo.svg`, il logo ANSI nella tavola di BitchR. |
 
@@ -86,4 +88,13 @@ Il dominio è `offgrid.olografix.org`. È scritto in `baseURL` dentro `hugo.toml
 
 ## Anteprima social
 
-`static/og.jpg` è una foto dell'apertura della home. Quando cambia il disegno o il titolo si rigenera con `scripts/og.sh` mentre `hugo server` è acceso, e si fa commit del file. Servono Chromium e ImageMagick 7.
+`static/og.jpg` è l'immagine che compare quando qualcuno condivide un link al sito. Mostra solo il titolo e il disegno della rete, e viene da una pagina fatta apposta, `/og/` (`layouts/og.html`), che usa lo stesso disegno della home. La pagina è una bozza, quindi non finisce nel sito pubblicato.
+
+Quando cambia il disegno o lo stato della rete si rigenera così, e poi si fa commit del file:
+
+```sh
+hugo server -D      # in un terminale: la -D serve a vedere la pagina /og/
+scripts/og.sh       # in un altro
+```
+
+Servono Chromium e ImageMagick 7.

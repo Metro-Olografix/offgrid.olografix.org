@@ -1,0 +1,40 @@
+{{- /*
+  L'anteprima per i social, 1200 x 630: il titolo e il disegno della rete, senza altro testo.
+  Non usa baseof.html: è una pagina a sé che scripts/og.sh fotografa per scrivere static/og.jpg.
+  La pagina che la mostra, content/it/og.md, è una bozza e non finisce mai nel sito pubblicato.
+*/ -}}
+<!doctype html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>{{ .Title }}</title>
+{{- $css := resources.Get "css/main.css" }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<style>
+  /* A questa misura contano solo le cose grandi: titolo, profilo, i due nodi con il loro nome */
+  html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; background: #000; }
+  .og { position: relative; width: 1200px; height: 630px; }
+  .og__titolo { position: absolute; left: 72px; top: 56px; margin: 0; font-size: 128px; font-weight: 700; line-height: .92; letter-spacing: -.04em; color: #fff; }
+  .og__titolo span { display: block; }
+  .og .sf { position: absolute; left: 0; right: 0; top: 286px; height: 344px; }
+  .og .sf-terra { background: repeating-linear-gradient(116deg, rgba(255, 255, 255, .26) 0 1.5px, transparent 1.5px 9px); }
+  .og .sf-ombra { background: repeating-linear-gradient(26deg, rgba(255, 255, 255, .34) 0 1.5px, transparent 1.5px 8px); }
+  .og .sf-profilo { stroke-width: 3; }
+  .og .sf-mare, .og .sf-fondale { stroke-width: 2; }
+  .og .sf-onda { stroke-width: 2; }
+  .og .sf-nodo { font-size: 23px; }
+  .og .sf-palo { left: -1px; width: 2px; }
+  .og .sf-onde i { animation: none; border-width: 2px; }
+  .og .sf-luogo { bottom: .8em; font-size: 31px; }
+  .og .sf-nodo--dx .sf-luogo { left: .6em; }
+  .og .sf-nodo--sx .sf-luogo { right: .6em; }
+</style>
+</head>
+<body>
+<div class="og">
+  <p class="og__titolo"><span>Abruzzo</span> <span>Off-Grid</span></p>
+  {{ partial "disegno.html" (dict "cavo" false "nomi" false) }}
+</div>
+</body>
+</html>
