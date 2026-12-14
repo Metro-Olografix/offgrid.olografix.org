@@ -1,13 +1,14 @@
+{{- /*
+  La rete oggi: che cosa funziona e dove, poi l'elenco dei nodi. Stato e zone vengono da data/rete.yaml.
+  I nomi delle righe dicono che cosa si può fare ("Via radio"); le sigle tecniche stanno nella guida.
+*/ -}}
 {{- $rete := hugo.Data.rete -}}
 {{- $lora := partial "valori-lora.html" . -}}
 <section class="sez contenitore" id="rete" aria-labelledby="rete-titolo">
   <h2 class="sez__titolo" id="rete-titolo">{{ T "navRete" }}</h2>
   <div class="sez__corpo">
-    <div class="prosa">
-      {{ .Content }}
-    </div>
+    <p class="sez__intro">{{ .Params.rete }}</p>
 
-    {{- /* Una riga per ogni mezzo su cui la rete viaggia: nome, stato, e che cosa vuol dire per chi vuole entrare */}}
     <ul class="righe righe--stato">
       <li>
         <h3 class="righe__nome">{{ T "loraNome" }}</h3>
@@ -35,5 +36,7 @@
     {{- with $rete.aggiornato }}
     <p class="nota">{{ T "aggiornatoIl" }} <time datetime="{{ time.Format "2006-01-02" . }}">{{ time.Format ":date_long" . }}</time>.</p>
     {{- end }}
+
+    {{ partial "home/nodi.html" . }}
   </div>
 </section>

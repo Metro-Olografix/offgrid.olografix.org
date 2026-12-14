@@ -15,19 +15,21 @@
     <figure class="sf-figura">
       {{ partial "disegno.html" (dict "cavo" true "nomi" true) }}
       <figcaption class="sf-legenda">
+        {{- /* Una frase intera per ogni stato (i18n: figuraLoraAttivo, figuraTcpInArrivo...), senza sigle */}}
+        {{- $suffisso := dict "attivo" "Attivo" "in-arrivo" "InArrivo" "fermo" "Fermo" }}
         <span class="sf-legenda__voce"><i class="led led--{{ $rete.lora.stato }}" aria-hidden="true"></i>
-          {{- if $loraAttiva }}{{ T "figuraLora" }}{{ else }}LoRa, {{ partial "testo-stato.html" $rete.lora.stato | lower }}{{ end -}}
+          {{- T (printf "figuraLora%s" (index $suffisso $rete.lora.stato | default "InArrivo")) -}}
         </span>
         <span class="sf-legenda__voce"><i class="tratto{{ if $tcpAttivo }} tratto--pieno{{ end }}" aria-hidden="true"></i>
-          {{- if $tcpAttivo }}{{ T "figuraTcpAttivo" }}{{ else }}TCP, {{ partial "testo-stato.html" $rete.tcp.stato | lower }}{{ end -}}
+          {{- T (printf "figuraTcp%s" (index $suffisso $rete.tcp.stato | default "InArrivo")) -}}
         </span>
         <span class="sf-legenda__nota">{{ T "figuraDidascalia" }}</span>
       </figcaption>
     </figure>
 
     <p class="azioni">
-      {{- with site.GetPage "/collegarsi" }}<a class="bottone bottone--pieno" href="{{ .RelPermalink }}">{{ T "heroCollegati" }}</a>{{ end }}
-      <a class="bottone" href="#partecipa">{{ T "heroOspita" }}</a>
+      <a class="bottone bottone--pieno" href="#partecipa">{{ T "heroPartecipa" }}</a>
+      {{- with site.GetPage "/collegarsi" }}<a class="bottone" href="{{ .RelPermalink }}">{{ T "heroCollegati" }}</a>{{ end }}
     </p>
   </div>
 </section>

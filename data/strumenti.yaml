@@ -17,14 +17,17 @@
   nome: "BitchR"
   fondo: nero
   cosa: >-
-    Un client da terminale per Reticulum Relay Chat, la chat in tempo reale della rete. Ha l'aspetto di BitchX, con
-    lo schermo nero a sedici colori e le due barre di stato blu. È costruito per LoRa: regge i pacchetti persi e si
-    ricollega da solo, e nella barra di stato mostra quanto airtime stai consumando rispetto al limite dell'1%.
+    La chat della rete dentro un terminale. Ha l'aspetto di BitchX, il programma con cui negli anni '90 si stava su
+    IRC: schermo nero a sedici colori e due barre di stato blu. È costruito per la radio, quindi regge i messaggi
+    che si perdono per strada e si ricollega da solo. Nella barra di stato mostra quanto airtime, cioè tempo di
+    trasmissione, stai usando rispetto al limite di legge dell'1%.
   fatti:
     - etichetta: "Versione"
       valore: "1.4.0, dell'8 dicembre 2026"
     - etichetta: "Dove gira"
       valore: "Linux e macOS, con Python 3.11 o successivo"
+    - etichetta: "Sotto il cofano"
+      valore: "Un client per Reticulum Relay Chat (RRC), la chat in tempo reale di Reticulum."
     - etichetta: "In uso"
       valore: "Ogni giorno sull'hub RRC dell'associazione, anche via LoRa. In modalità headless fa da motore al bridge verso Telegram."
     - etichetta: "Licenza"
@@ -46,15 +49,17 @@
   nome: "Cairn"
   fondo: carta
   cosa: >-
-    Un client desktop per Reticulum, scritto in Rust. Manda e riceve messaggi LXMF, entra nelle stanze RRC e sfoglia
-    le pagine NomadNet. Se sul computer gira già un'istanza di Reticulum si aggancia a quella, altrimenti avvia il
-    proprio nodo e trova gli altri sulla rete locale.
+    Il programma per usare la rete dal computer. Manda e riceve messaggi, entra nelle stanze della chat e sfoglia
+    le pagine NomadNet, piccoli siti che vivono dentro la rete. Se sul computer gira già Reticulum si aggancia a
+    quello, altrimenti avvia il proprio nodo e trova gli altri sulla rete locale.
   fatti:
     # Quando il repository e la versione 0.1.0 sono pubblici: "0.1.0, la prima, del <data>"
     - etichetta: "Versione"
       valore: "0.1.0, non ancora pubblica"
     - etichetta: "Dove gira"
       valore: "Linux (AppImage, deb, rpm, per x86_64 e arm64) e macOS 11 o successivo"
+    - etichetta: "Sotto il cofano"
+      valore: "Scritto in Rust. Parla LXMF per i messaggi, RRC per la chat e NomadNet per le pagine."
     - etichetta: "Licenza"
       valore: "GPL versione 3 o successiva"
   avviso: "Cairn è sperimentale: chiavi e messaggi sono salvati in chiaro sul disco e il formato dei dati può ancora cambiare."
@@ -80,14 +85,16 @@
   nome: "Bothy"
   fondo: carta
   cosa: >-
-    Un firmware per il LilyGO T-Deck Max che trasforma il palmare in un nodo Reticulum da portare in tasca. I messaggi
-    viaggiano come LXMF sulla mesh LoRa, oppure via LTE o Wi-Fi quando c'è un hub raggiungibile. La voce parte come
-    nota vocale Codec2, e le stanze RRC si aprono dal palmare come dal computer.
+    Il software che trasforma un palmare con tastiera, il LilyGO T-Deck Max, in un nodo della rete da portare in
+    tasca. I messaggi viaggiano via radio, oppure via LTE o Wi-Fi quando c'è un punto di ingresso raggiungibile da
+    Internet. La voce parte come nota vocale, e la chat si apre dal palmare come dal computer.
   fatti:
     - etichetta: "Stato"
       valore: "In sviluppo, provato sul dispositivo reale da dicembre 2026"
     - etichetta: "Come si prova"
       valore: "Si compila dal sorgente con PlatformIO. Senza hardware c'è un simulatore desktop che esegue la stessa interfaccia."
+    - etichetta: "Sotto il cofano"
+      valore: "Messaggi LXMF su LoRa, note vocali in Codec2, chat RRC."
     - etichetta: "Licenza"
       valore: "Reticulum License. Per ora è pubblicato solo il sorgente, senza binari."
   avviso: "Bothy è sperimentale e non può fare chiamate di emergenza."
@@ -107,9 +114,9 @@
   nome: "Mesh Planner"
   fondo: nero
   cosa: >-
-    Un'applicazione web per decidere dove mettere un nodo prima di salire su un tetto. Simula la copertura radio sul
-    terreno reale con SPLAT! e con i dati ESA WorldCover, da cui stima l'altezza degli ostacoli. Tra due punti cerca
-    il percorso con il segnale migliore, passando per i nodi che fanno da ponte.
+    Una mappa che mostra fin dove arriverebbe una radio prima ancora di montarla. Simula la copertura sul terreno
+    reale e tiene conto di edifici e vegetazione, con il programma SPLAT! e i dati ESA WorldCover. Tra due punti
+    cerca il percorso con il segnale migliore, passando per i nodi che fanno da ponte.
   fatti:
     - etichetta: "Nata per"
       valore: "Pianificare i nodi Meshtastic dell'associazione"

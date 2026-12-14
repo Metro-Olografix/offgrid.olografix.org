@@ -11,7 +11,7 @@
 - nome: "Heltec WiFi LoRa 32 V3"
   chip: "ESP32-S3, SX1262"
   extra: "display OLED da 0,96 pollici"
-  uso: "Collegata via USB a un computer fa da RNode. Con il firmware microReticulum diventa un transport node che funziona da solo."
+  uso: "Collegata via USB a un computer gli fa da radio: in gergo è un RNode. Con il firmware microReticulum lavora anche da sola, come nodo che inoltra i messaggi degli altri."
   link: "https://heltec.org/project/wifi-lora-32-v3/"
 
 - nome: "RAK4631"

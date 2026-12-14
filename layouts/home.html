@@ -1,10 +1,14 @@
 {{ define "main" }}
-{{- /* La home è una pagina sola, una sezione dopo l'altra. I testi vengono da content/it/_index.md, i dati da data/ */}}
+{{- /*
+  La home è una pagina sola, in due tempi. Prima la parte per chi arriva senza sapere niente di radio: che cos'è,
+  dov'è accesa, come partecipare. Poi la parte per chi ha già una radio: parametri, hardware, strumenti.
+  I testi vengono da content/it/_index.md, i dati da data/.
+*/}}
 {{ partial "home/apertura.html" . }}
+{{ partial "home/funziona.html" . }}
 {{ partial "home/rete.html" . }}
+{{ partial "home/partecipa.html" . }}
 {{ partial "home/collegarsi.html" . }}
-{{ partial "home/nodi.html" . }}
 {{ partial "home/hardware.html" . }}
 {{ partial "home/strumenti.html" . }}
-{{ partial "home/partecipa.html" . }}
 {{ end }}

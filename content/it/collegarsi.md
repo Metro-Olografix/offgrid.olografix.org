@@ -1,7 +1,7 @@
 ---
 title: "Collegarsi"
-description: "I parametri LoRa della rete Reticulum di Abruzzo Off-Grid e i passi per entrarci con una scheda RNode. Il collegamento TCP arriverà su questa pagina."
-lead: "La rete è aperta via radio a Pescara e a L'Aquila. Questi sono i parametri e i passi per entrarci. Il collegamento TCP arriverà su questa stessa pagina."
+description: "Per chi ha già una radio LoRa: i parametri della rete di Abruzzo Off-Grid e i passi per entrarci. Il collegamento via Internet arriverà su questa pagina."
+lead: "Questa guida è per chi ha già una radio LoRa e sa usare un terminale. La rete è aperta via radio a Pescara e a L'Aquila, e qui ci sono i parametri e i passi per entrarci. Chi parte da zero fa prima a passare in sede, dove la impostiamo insieme."
 layout: guida
 ---
 

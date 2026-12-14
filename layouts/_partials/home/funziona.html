@@ -1,0 +1,22 @@
+{{- /*
+  Come funziona: la spiegazione per chi non sa niente di radio. Il testo introduttivo è il corpo di
+  content/it/_index.md, le domande sono il campo "domande" dello stesso file.
+*/ -}}
+<section class="sez contenitore" id="come-funziona" aria-labelledby="funziona-titolo">
+  <h2 class="sez__titolo" id="funziona-titolo">{{ T "navFunziona" }}</h2>
+  <div class="sez__corpo">
+    <div class="prosa">
+      {{ .Content }}
+    </div>
+    {{- with .Params.domande }}
+    <dl class="domande">
+      {{- range . }}
+      <div>
+        <dt>{{ .domanda }}</dt>
+        <dd>{{ .risposta | markdownify }}</dd>
+      </div>
+      {{- end }}
+    </dl>
+    {{- end }}
+  </div>
+</section>

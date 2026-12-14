@@ -26,7 +26,7 @@ disableKinds = ["taxonomy", "term", "rss"]
   codeFences = false
 
 [params]
-  description = "La rete di comunicazione decentralizzata che Metro Olografix sta costruendo in Abruzzo con Reticulum e radio LoRa: stato della rete, parametri per collegarsi, nodi, hardware e strumenti."
+  description = "Una rete per scambiarsi messaggi senza Internet e senza operatori, costruita in Abruzzo da Metro Olografix con piccole radio LoRa. Come funziona, dove è accesa, come partecipare e come collegarsi."
   image = "og.jpg"
 
   # Metro Olografix e le pagine del progetto fuori da questo sito
@@ -43,22 +43,22 @@ disableKinds = ["taxonomy", "term", "rss"]
 # Le voci della testata. Quelle che cominciano con # sono sezioni della home: da un'altra pagina portano alla home.
 # L'etichetta viene da i18n (chiave = identifier).
 [[menus.main]]
-  identifier = "navRete"
-  url = "#rete"
+  identifier = "navFunziona"
+  url = "#come-funziona"
   weight = 10
 [[menus.main]]
-  identifier = "navCollegarsi"
-  pageRef = "/collegarsi"
+  identifier = "navRete"
+  url = "#rete"
   weight = 20
-[[menus.main]]
-  identifier = "navNodi"
-  url = "#nodi"
-  weight = 30
-[[menus.main]]
-  identifier = "navStrumenti"
-  url = "#strumenti"
-  weight = 40
 [[menus.main]]
   identifier = "navPartecipa"
   url = "#partecipa"
-  weight = 60
+  weight = 30
+[[menus.main]]
+  identifier = "navCollegarsi"
+  pageRef = "/collegarsi"
+  weight = 40
+[[menus.main]]
+  identifier = "navStrumenti"
+  url = "#strumenti"
+  weight = 50

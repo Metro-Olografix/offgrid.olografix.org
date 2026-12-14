@@ -43,12 +43,12 @@ Cairn ha i pulsanti spenti (`links: []`) perché il suo repository è ancora pri
 
 | Percorso | Contenuto |
 | --- | --- |
-| `content/it/_index.md` | I testi della home: la frase d'apertura, le frasi che introducono ogni sezione e il testo di "La rete". |
+| `content/it/_index.md` | I testi della home: la frase d'apertura, le domande di "Come funziona" e le frasi che introducono le altre sezioni. |
 | `content/it/collegarsi.md` | La guida per collegarsi. Parametri, blocchi di configurazione, TCP e stanze sono shortcode che leggono `data/rete.yaml`. |
 | `data/` | `rete.yaml`, `nodi.yaml`, `hardware.yaml`, `strumenti.yaml`, `sedi.yaml`. Ogni file spiega i propri campi in testa. |
 | `i18n/it.toml` | Le parole dell'interfaccia: testata, etichette, stati, i testi brevi di "Partecipa". |
 | `hugo.toml` | Configurazione, voci della testata, indirizzi di olografix.org, della knowledge base e di Mesh Planner. |
-| `layouts/home.html` | La home, una sezione per ogni partial di `layouts/_partials/home/`. |
+| `layouts/home.html` | La home, una sezione per ogni partial di `layouts/_partials/home/`. Prima la parte per tutti, poi quella per chi ha già una radio. |
 | `layouts/_partials/home/apertura.html` | L'apertura della home: titolo, frase, disegno e legenda. |
 | `layouts/guida.html`, `page.html` | La guida e le pagine di testo semplici. |
 | `layouts/_shortcodes/` | `parametri-lora`, `config-lora`, `tcp`, `stanze`. |
@@ -59,6 +59,12 @@ Cairn ha i pulsanti spenti (`links: []`) perché il suo repository è ancora pri
 | `layouts/_partials/disegno.html` | Il disegno della rete, usato dalla home e dall'anteprima. I punti del profilo e la posizione dei nodi sono spiegati lì. |
 | `scripts/og.sh` | Rigenera `static/og.jpg`, l'anteprima per i social. |
 | `scripts/bitchr-logo.py` | Rigenera `assets/img/bitchr-logo.svg`, il logo ANSI nella tavola di BitchR. |
+
+## A chi parla
+
+La home è in due tempi. La prima metà è per chi non sa niente di radio: che cos'è la rete, dov'è accesa, come partecipare. Lì non compaiono sigle senza spiegazione, e i nomi dicono che cosa si può fare ("Via radio", "Via Internet", "Chat") invece di come si chiama il protocollo. La seconda metà, da "Collegarsi" in giù, è per chi ha già una radio e sa usare un terminale: parametri, hardware, strumenti.
+
+Quando si aggiunge un testo alla prima metà conviene rileggerlo pensando a una persona che non ha mai sentito "LoRa" o "nodo": un termine tecnico si spiega la prima volta che compare.
 
 ## Design
 
